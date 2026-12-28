@@ -2,9 +2,48 @@
  "schema": 1,
  "product": "thrift",
  "repo": "ulab24/thrift",
- "generated": "2026-12-28T08:23:33Z",
- "latest": "v0.5.0",
+ "generated": "2026-12-28T20:19:00Z",
+ "latest": "v0.6.0",
  "releases": [
+  {
+   "version": "0.6.0",
+   "tag": "v0.6.0",
+   "date": "2026-12-29",
+   "prerelease": false,
+   "summary": "Suggested interest: a reminder each month, with the amount filled in. Long notes are easier to read. This version changes the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). The migration adds the interest rate, and changes no balance, total or entry. No account has a rate until you set one.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Suggested interest.** A bank account, digital wallet or savings plan can have an interest rate and the day of the month on which the bank adds the interest. From that day Home reminds you, with an amount worked out from each day's balance. One tap opens \"Add interest\" with that amount: change it to what your bank shows, type the tax and save, or press \"Skip this month\". Thrift never adds interest by itself, and accounts without a rate stay as they are.",
+      "In the API, accounts have `interest_rate`, `interest_day` and `interest_waiting`. New: `POST …/accounts/{id}/interest/skip`. MCP and sync have them too, sync with the new kind `interest_answer`. See `docs/API.md`."
+     ]
+    },
+    {
+     "name": "Fixed",
+     "key": "fixed",
+     "items": [
+      "A long note, such as a message from the bank, reads as normal text under its label on the entry's page. In Transactions, Loans and Recent on Home it is cut after two lines, and no longer squeezes the columns beside it."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.6.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.6.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.6.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
   {
    "version": "0.5.0",
    "tag": "v0.5.0",
