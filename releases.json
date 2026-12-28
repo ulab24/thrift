@@ -1,0 +1,277 @@
+{
+ "schema": 1,
+ "product": "thrift",
+ "repo": "ulab24/thrift",
+ "generated": "2026-12-28T08:23:33Z",
+ "latest": "v0.5.0",
+ "releases": [
+  {
+   "version": "0.5.0",
+   "tag": "v0.5.0",
+   "date": "2026-12-28",
+   "prerelease": false,
+   "summary": "Savings plans, for money that is yours but locked. This version changes the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). The migration adds savings plans, and changes no balance, total or entry.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Savings plans.** A new kind of account for money that is yours but locked: a life plan, a fixed deposit, any policy that pays back. It can have an end date and a monthly payment with its first and last day. \"Pay in\" on Accounts opens the transfer ready to save, \"Update value\" records what the bank or the company shows, and \"Close plan\" records what you received and archives the plan. A bank account can become a savings plan, and back, with its entries.",
+      "**What you can use.** With a savings plan, Home and Forecast start with what you can use, and say what is locked. Forecast expects the monthly payments. Home tells you two weeks before a plan ends. Thrift asks before you spend from a plan that has not ended. A change in value counts as neither income nor spending.",
+      "In the API, accounts have the kind `savings_plan` with `ends_on`, `payment`, `payment_from`, `payment_until` and `next_payment`. New: `POST …/accounts/{id}/value` and `/close`, the transaction kind `value_change`, and `locked` and `usable` in the summary and the forecast. MCP and sync have them too. See `docs/API.md`."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.5.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.5.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.5.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
+  {
+   "version": "0.4.0",
+   "tag": "v0.4.0",
+   "date": "2026-12-26",
+   "prerelease": false,
+   "summary": "Bank charges on expenses and transfers, and interest with its tax. This version changes the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). The migration adds the bank charges and tax, and changes no balance, total or entry.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Bank charges.** An expense and a transfer between your accounts have a \"Bank charge (optional)\" field, for what the bank takes on top: for a transfer to another bank, or for cash from an ATM. The charge leaves the account with the amount and counts as spending in one category, Bank charges, which Thrift makes the first time. It has a line of its own under its entry, and the form offers the charges you used lately on that account.",
+      "**Interest and its tax.** A bank account or a digital wallet has \"Add interest\" on Accounts. You type the interest before tax and the tax taken off; the account goes up by the rest. Every income can have tax taken off. It counts as spending in the category Tax, and the income keeps its full amount.",
+      "In the API, a transaction has `charge` or `tax`, the list has their lines as the kinds `bank_charge` and `tax`, and a saved transaction answers with all its cap `warnings`. See `docs/API.md`."
+     ]
+    },
+    {
+     "name": "Changed",
+     "key": "changed",
+     "items": [
+      "The cap warning before Save covers bank charges and tax, and names every cap that is raised.",
+      "**Turning a person off now deletes their API tokens.** Before, the tokens worked again when the person was turned back on; now they have to make new ones. This also holds for people who are already turned off: the tokens they had are deleted when they are turned on again."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.4.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.4.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.4.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
+  {
+   "version": "0.3.0",
+   "tag": "v0.3.0",
+   "date": "2026-12-25",
+   "prerelease": false,
+   "summary": "Basic and Pro licences, and a People page for the admin. The database is the same as in v0.2.0, so there is nothing to migrate from it. **Before you update a server with more than 5 people, read the first point under Changed.**",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**A People page for the admin**, under Settings: who has an account, when they joined, and whether they are on or off. Turning a person off signs them out, stops their API tokens and frees their place; their records are kept, and they can be turned on again."
+     ]
+    },
+    {
+     "name": "Changed",
+     "key": "changed",
+     "items": [
+      "**Licences now have a level, Basic or Pro, and a limit on how many people can have an account.** Basic is 5 people and keeps every feature. **Every licence issued before this version is Basic with 5 people** until its `plan` and `max_users` are set in lics. Nobody who already has an account is locked out, even on a server with more people than that; only a new person is refused.",
+      "A licence that is changed in lics keeps its key: the server takes the change within an hour, or at once with \"Check again now\" on the licence page.",
+      "The licence page shows the plan and how many places are taken.",
+      "A server that anybody can sign in to can fill up with strangers: set `THRIFT_ALLOWED_EMAILS` or `THRIFT_ALLOWED_DOMAINS`."
+     ]
+    },
+    {
+     "name": "Fixed",
+     "key": "fixed",
+     "items": [
+      "A sign-in that is refused because the account is turned off no longer changes anything stored for that account."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.3.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.3.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.3.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
+  {
+   "version": "0.2.1",
+   "tag": "v0.2.1",
+   "date": "2026-12-24",
+   "prerelease": false,
+   "summary": "A fix for dates in notes. The database is the same as in v0.2.0, so there is nothing to migrate from it.",
+   "sections": [
+    {
+     "name": "Fixed",
+     "key": "fixed",
+     "items": [
+      "**A date in a note or a name is no longer taken for a card number.** Text such as \"A trip 2026-12-23\" or \"23-12-2026\" is saved. Full card and account numbers are still refused, also with a date beside them.",
+      "The refusal of a card or account number is shown beside the field it is in, in place of a general message at the top. The API names it in `field`."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.2.1",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.2.1/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.2.1/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
+  {
+   "version": "0.2.0",
+   "tag": "v0.2.0",
+   "date": "2026-12-23",
+   "prerelease": false,
+   "summary": "Money that comes back on an expense, a history on every entry, and new Categories and Accounts pages. This version adds two tables to the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). Every record is kept.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Money back on an expense**: record a refund or a discount, in part or in full, on the day or later, into any account. It is not income and not an edit: the expense shows what was paid, what came back and its real cost. Spending, caps, Forecast and goals count the real cost, in the month of the expense, and the account that got the money goes up.",
+      "**An entry has its own page with its history**: what changed, from what to what, when, and whether it was you, a device or an API token. The history begins with this version: earlier changes were not kept.",
+      "**A list of deleted entries**, from the filter in Transactions.",
+      "**Categories: search, and tabs for income and spending**, with a filter for the ones with a cap, without one, or with three quarters of it used. The view is in the address, so a reload or a bookmark keeps it, and it works without JavaScript.",
+      "**Accounts: a list with one account's details beside it**: what is in it, what came in and went out this cycle, and its five latest entries. On a phone the account opens in place of the list.",
+      "**The API, `/mcp` and sync** have money back, an entry's history and the deleted entries (docs/API.md)."
+     ]
+    },
+    {
+     "name": "Changed",
+     "key": "changed",
+     "items": [
+      "An entry opens on its page; Edit is one tap further, at `/transactions/<id>/edit`.",
+      "Income categories have their own card, with what came in this cycle.",
+      "The category lists in the entry form and in the Transactions filter are in name order, and the filter has the headings Income and Spending.",
+      "Saving or closing an account's dialog goes back to that account.",
+      "The last column of the board is named \"Loans, groups and money back\".",
+      "On a narrow screen Calendar is a list of days, as on a phone."
+     ]
+    },
+    {
+     "name": "Fixed",
+     "key": "fixed",
+     "items": [
+      "Large amounts were cut off, or made the page scroll sideways, on Accounts, Home, Forecast and Loans."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.2.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.2.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.2.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
+  {
+   "version": "0.1.0",
+   "tag": "v0.1.0",
+   "date": "2026-12-23",
+   "prerelease": false,
+   "summary": "The first release: a self-hosted server for personal and group finances, with a web app, a JSON API and one Postgres database. Read Deploying thriftd before you install it.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Accounts**: cash, bank, credit card and digital wallet, each with its own currency and opening balance. Only a nickname, the bank's name and the last four digits are kept.",
+      "**Income, expenses and transfers**, with the place, a note and a category. Amounts are whole numbers in the currency's smallest unit, and every currency has its ISO 4217 decimal places.",
+      "**Transactions as a list by day, cards, a board or a calendar**, with search and filters.",
+      "**Categories with caps** that reset on their own period, and a warning before an entry that would pass one. Saving is never blocked.",
+      "**A money cycle** of a week, two weeks, a month or a number of weeks. Totals follow it.",
+      "**Loans**, lent and taken: returns, payments, write-offs, installments that are due, and for a loan that began before Thrift, what was paid before and the full payment.",
+      "**Forecast** to the end of the money cycle, from the present pace, earlier cycles, recurring entries and installments.",
+      "**Goals** of five kinds: build a fund, save for a purchase, hold a safety fund, cut a category, clear a debt. Each is judged on track, tight or out of reach from the person's own figures. A goal never moves money.",
+      "**A photo of a receipt becomes a draft** that the person checks and saves as an expense. With `THRIFT_VISION_URL` and `THRIFT_VISION_MODEL` set, a model of your choice suggests the figures; without them they are filled in by hand.",
+      "**Friends** split costs equally or by percentages, see who owes whom, and settle up.",
+      "**A family** shares one budget with its own categories and caps.",
+      "**Each member's share is in their own month**, and a group sees nothing of a member's own accounts.",
+      "**A JSON API** under `/v1` (docs/API.md), and **API tokens** limited to chosen workspaces, to reading if wished, and in time.",
+      "**`/mcp`**, which lets an AI assistant use Thrift with an API token.",
+      "**The server side of sync**: a change feed, sending work done offline, and a choice between two versions when the same thing was changed in two places.",
+      "**Sign-in with OpenID Connect** only, through ids, Google or another provider. Thrift stores no passwords. The first person who signs in is the server's admin.",
+      "**A licence from ulab24**, entered by the admin in the web app or set in the environment, and activated with `https://activate.ulab24.com`. Without an active licence the server runs closed: sign-in and the licence page answer, and the data is untouched.",
+      "**An installer, a `.deb` and a container image** for Linux on amd64, from `github.com/ulab24/thrift`, with signed checksums.",
+      "**A notice when a newer version is out**, for the admin only, in the menu and in Settings. The server asks GitHub once a day and never updates itself. `THRIFT_UPDATE_CHECK=false` turns it off.",
+      "**Migrations bound to the version.** The schema of v0.1.0 is one file, listed with its SHA-256 in `migrations.lock`, and it never changes from here on."
+     ]
+    },
+    {
+     "name": "Not in this release",
+     "key": "not-in-this-release",
+     "items": [
+      "The Android and iPhone apps.",
+      "Signing an assistant in to `/mcp` with OAuth: it must be able to send an API token in a header.",
+      "Email. An invitation to a group shows when the invited person signs in with that address."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.1.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.1.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.1.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  }
+ ]
+}
