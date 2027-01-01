@@ -2,9 +2,47 @@
  "schema": 1,
  "product": "thrift",
  "repo": "ulab24/thrift",
- "generated": "2026-12-28T20:19:00Z",
- "latest": "v0.6.0",
+ "generated": "2027-01-01T14:28:23Z",
+ "latest": "v0.7.0",
  "releases": [
+  {
+   "version": "0.7.0",
+   "tag": "v0.7.0",
+   "date": "2027-01-01",
+   "prerelease": false,
+   "summary": "Split one expense over categories, tag your entries, count the coins in your saving boxes, and follow gold loans and leases with their interest. This version changes the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). The migrations change no balance, total, entry or loan.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Split one expense over categories.** Under Category, choose \"Split into categories\" and give each part its category, amount and tags. The bill stays one entry, with one bank charge. Each part counts in its own category and cap, and money back can be for the whole bill or for one part.",
+      "**Tags**, on expenses, income and parts, up to 10 on each. Type a new one or choose one. Transactions can be filtered by tags, together with the other filters, and says what the entries add up to. Categories has a Tags tab with what each tag cost in a cycle, a year or between two dates, where tags are renamed, archived and deleted.",
+      "**Saving boxes.** A new kind of account for a box that you collect coins in. Tick \"Count the coins\" and Thrift keeps how many there are of each coin and note, from the ones you start with. Without the tick a box holds only an amount. The tick can be changed at any time, and a cash account can become a box, and back, with its entries.",
+      "**Put in, Take out and Count the box.** Money goes into a box from an account, or \"Not from an account\" for loose coins that Thrift did not know of. That counts as neither income nor spending. \"Take out\" never takes more than is there. \"Count the box\" records what is really in it, and shows the difference before you save.",
+      "**Gold loans.** A loan against pawned gold has one due date. Pay only the interest, pay part of it, renew it, borrow more on the same gold, settle it, or record that the bank sold the gold. With the yearly rate, Thrift suggests the interest up to today; you save what the bank asks. Home reminds you from 14 days before the due date.",
+      "**Leases.** Enter the amount financed, the rental and the number of rentals, and Thrift finds the yearly interest rate and the interest in each rental. Pay a rental, pay extra, change the terms, settle it, or record that the company took the thing back. \"Track the interest\" turns a loan with monthly installments into a lease. Such loans stay as they are until you do.",
+      "Interest on gold loans and leases counts as spending in the new category Loan interest, and fees in Bank charges. What you borrow is not income, and what you pay back is not spending.",
+      "The API, sync and MCP have all of this. Entries have parts and tags, and transfers `coins` and `coins_of`. Accounts have the kind `saving_box` with `count_coins`, `opening_coins`, `coins` and `not_counted`, and the new calls `POST …/accounts/{id}/add` and `/count`. Loans have a `type`, movements have `interest` and `fee`, and both have previews. See `docs/API.md`."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.7.0",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.7.0/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.7.0/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
   {
    "version": "0.6.0",
    "tag": "v0.6.0",
