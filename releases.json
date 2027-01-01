@@ -2,9 +2,40 @@
  "schema": 1,
  "product": "thrift",
  "repo": "ulab24/thrift",
- "generated": "2027-01-01T14:28:23Z",
- "latest": "v0.7.0",
+ "generated": "2027-01-01T16:18:26Z",
+ "latest": "v0.7.1",
  "releases": [
+  {
+   "version": "0.7.1",
+   "tag": "v0.7.1",
+   "date": "2027-01-01",
+   "prerelease": false,
+   "summary": "Give a credit card its limit and see how much you can still spend on it. This version changes the database: back it up, then run `thriftd migrate` before you start the new version (Upgrading thriftd). The migration changes no balance, total, entry or loan, and your cards have no limit until you enter one.",
+   "sections": [
+    {
+     "name": "Added",
+     "key": "added",
+     "items": [
+      "**Credit limit on a credit card.** Edit the card, enter its limit, and Thrift shows how much you can still spend on it beside what you owe: on Accounts, and where you choose the card to pay with. A card over its limit says by how much. What you can still spend is borrowed money, so it is in no total. Cards without a limit look as before. The API, sync and MCP have `credit_limit`, and accounts also `available` and `over_limit`."
+     ]
+    }
+   ],
+   "url": "https://github.com/ulab24/thrift/releases/tag/v0.7.1",
+   "assets": [
+    {
+     "name": "thriftd-linux-amd64",
+     "os": "linux",
+     "arch": "amd64",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.7.1/thriftd-linux-amd64"
+    },
+    {
+     "name": "thriftd-linux-amd64.deb",
+     "os": "linux",
+     "arch": "amd64 .deb",
+     "url": "https://github.com/ulab24/thrift/releases/download/v0.7.1/thriftd-linux-amd64.deb"
+    }
+   ]
+  },
   {
    "version": "0.7.0",
    "tag": "v0.7.0",
